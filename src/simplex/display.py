@@ -12,6 +12,8 @@ __all__ = [
     "ENTERING_STYLE",
     "LEAVING_STYLE",
     "PIVOT_STYLE",
+    "format_br",
+    "format_duration",
     "format_number",
     "render_tableau",
 ]
@@ -34,6 +36,28 @@ def format_number(*, value: float) -> str:
     if abs(value) <= TOLERANCE:
         value = 0.0
     return f"{value + 0.0:.4g}"
+
+
+def format_br(*, value: float, digits: int = 2) -> str:
+    """Formata `value` no padrão brasileiro, com `digits` casas decimais."""
+    text = f"{value + 0.0:,.{digits}f}"
+    if text.lstrip("-").strip("0.,") == "":
+        text = text.lstrip("-")
+    return text.translate(str.maketrans(",.", ".,"))
+
+
+def format_duration(*, seconds: float) -> str:
+    """Formata uma duração no padrão brasileiro: em milissegundos, com uma
+    casa decimal, abaixo de 1 s, e em segundos, com duas, a partir dele.
+
+    >>> format_duration(seconds=0.01234)
+    '12,3 ms'
+    >>> format_duration(seconds=2.5)
+    '2,50 s'
+    """
+    if seconds < 1:
+        return f"{format_br(value=1000 * seconds, digits=1)} ms"
+    return f"{format_br(value=seconds)} s"
 
 
 def render_tableau(

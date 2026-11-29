@@ -106,7 +106,40 @@ Com `--debug`, cada iteração mostra o tableau com a variável que entra, a
 que sai e o pivô em destaque (alargue o terminal para ver o tableau
 inteiro).
 
-## 4. Configurar (opcional)
+## 4. Resolver um problema em TOML
+
+O comando `simplex` lê um problema de otimização linear de um arquivo
+TOML e o resolve com o simplex em duas fases, sem passar pelo modelo da
+gráfica:
+
+```sh
+uv run simplex examples/pequeno.toml                   # regra de Bland
+uv run simplex examples/pequeno.toml -r lexicographic  # regra lexicográfica
+uv run simplex examples/pequeno.toml --debug           # com os tableaux da Fase 2
+uv run simplex examples/pequeno.toml --debug --phase-one  # e os da Fase 1
+uv run simplex --help                                  # todas as opções
+```
+
+O arquivo tem o sentido (`min` ou `max`), o vetor de custos `c`, os nomes
+das variáveis (opcional) e uma tabela `[[constraints]]` por restrição:
+
+```toml
+sense = "max"
+c = [3, 2]
+names = ["x1", "x2"]
+
+[[constraints]]
+coefs = [1, 1]
+sense = "<="   # "<=", ">=" ou "=="
+rhs = 4
+```
+
+Todas as variáveis são não negativas. A saída mostra o problema, o status
+(ótimo, ilimitado ou inviável), os valores das variáveis e o valor ótimo.
+Em `examples/` há também um problema inviável (`inviavel.toml`) e um
+ilimitado (`ilimitado.toml`).
+
+## 5. Configurar (opcional)
 
 Os parâmetros do cenário (horas de um turno e tarifa de energia) têm os
 valores do artigo e podem ser trocados sem mexer no código, por uma
@@ -121,7 +154,7 @@ SHIFT_HOURS=8 uv run printing-company   # ou só numa execução
 O `.env` está no `.gitignore`. Os testes usam os valores do artigo,
 então rode-os sem `.env` (ou com os valores do `.env.example`).
 
-## 5. Rodar os testes
+## 6. Rodar os testes
 
 ```sh
 uv run pytest
@@ -136,7 +169,7 @@ A cada push na `main` e a cada pull request, o GitHub Actions
 (`.github/workflows/ci.yml`) roda `uv sync`, `ruff check`,
 `ruff format --check`, `mypy`, `pyright` e `pytest`.
 
-## 6. Documentação
+## 7. Documentação
 
 A documentação da API é gerada com o [pdoc](https://pdoc.dev/). As
 docstrings no código são curtas; a teoria de cada módulo (os modelos em
@@ -175,7 +208,7 @@ O servidor abre o navegador sozinho e atualiza a página quando um arquivo
 `simplex printing_company` por `simplex`, por exemplo. A pasta `docs/api/`
 é gerada e está no `.gitignore`.
 
-## 7. Notebooks
+## 8. Notebooks
 
 Os exemplos de uso ficam em `notebooks/`:
 
@@ -200,7 +233,8 @@ docs/                  enunciado e artigo de referência (docs/api/ é gerada)
 examples/              problemas de exemplo em TOML (simplex.Problem.from_toml)
 notebooks/             exemplos de uso (abrem no Colab)
 pdoc-templates/        template do pdoc
-src/simplex/           método simplex: problem, tableau, solver, display, logs, defaults
+src/simplex/           método simplex: problem, tableau, solver, display, logs, defaults,
+                       report e o comando simplex
 src/printing_company/  comando printing-company, settings e report (tabelas da saída)
   problem/             spec (máquinas e carteiras), data (artigo), model, analysis
 tests/                 testes (pytest)

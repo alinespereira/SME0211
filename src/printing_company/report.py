@@ -13,6 +13,7 @@ from rich.text import Text
 
 from printing_company.problem.analysis import MachineResult, PortfolioResult
 from simplex import Status
+from simplex.display import format_br, format_duration
 
 __all__ = [
     "format_br",
@@ -23,28 +24,6 @@ __all__ = [
 
 _IDLE = "—"
 """O que aparece nas colunas de uma máquina desligada."""
-
-
-def format_br(*, value: float, digits: int = 2) -> str:
-    """Formata `value` no padrão brasileiro, com `digits` casas decimais."""
-    text = f"{value + 0.0:,.{digits}f}"
-    if text.lstrip("-").strip("0.,") == "":
-        text = text.lstrip("-")
-    return text.translate(str.maketrans(",.", ".,"))
-
-
-def format_duration(*, seconds: float) -> str:
-    """Formata uma duração no padrão brasileiro: em milissegundos, com uma
-    casa decimal, abaixo de 1 s, e em segundos, com duas, a partir dele.
-
-    >>> format_duration(seconds=0.01234)
-    '12,3 ms'
-    >>> format_duration(seconds=2.5)
-    '2,50 s'
-    """
-    if seconds < 1:
-        return f"{format_br(value=1000 * seconds, digits=1)} ms"
-    return f"{format_br(value=seconds)} s"
 
 
 def _machine_row(
