@@ -22,6 +22,7 @@ maximização), com o método simplex em duas fases.
   partir de uma base viável, com a regra de Bland ou a lexicográfica;
 - `simplex.display`: exibição do tableau, com a variável que entra, a
   que sai e o pivô em destaque;
+- `simplex.report`: saída do comando `simplex` (veja abaixo);
 - `simplex.logs`: configuração do `logging` (`simplex.logs.configure_logging`);
 - `simplex.defaults`: tolerância e limite de iterações.
 
@@ -56,6 +57,20 @@ solution.x, solution.objective  # [4, 0], 12
 Mais exemplos, passo a passo, estão no notebook
 [`notebooks/01_simplex.ipynb`](https://github.com/alinespereira/SME0211/blob/main/notebooks/01_simplex.ipynb)
 ([abrir no Colab](https://colab.research.google.com/github/alinespereira/SME0211/blob/main/notebooks/01_simplex.ipynb)).
+
+**Linha de comando.** O comando `simplex` lê um problema de um arquivo
+TOML (no formato de `simplex.problem.Problem.from_toml`) e o resolve:
+
+```sh
+uv run simplex examples/pequeno.toml                   # regra de Bland
+uv run simplex examples/pequeno.toml -r lexicographic  # regra lexicográfica
+uv run simplex examples/pequeno.toml --debug           # com os tableaux da Fase 2
+uv run simplex examples/pequeno.toml --debug --phase-one  # e os da Fase 1
+uv run simplex --help                                  # todas as opções
+```
+
+A saída (`simplex.report`) mostra o problema, o status, os valores das
+variáveis e o valor ótimo.
 
 **Logs.** Importar o pacote configura o `logging` com o
 `simplex.logs.Handler` (um `RichHandler`), no nível INFO. O

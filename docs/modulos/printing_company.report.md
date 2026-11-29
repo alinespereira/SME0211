@@ -29,5 +29,6 @@ o resumo caiba em 80 colunas:
 τ: tempo real · E: energia · simplex: duração da solução
 ```
 
-Os números seguem o padrão brasileiro (`format_br`): vírgula decimal e
+Os números seguem o padrão brasileiro (`format_br`, definida em
+`simplex.display` e reexportada aqui): vírgula decimal e
 ponto nos milhares.

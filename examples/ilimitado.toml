@@ -1,0 +1,13 @@
+# Problema ilimitado: x1 e x2 crescem juntos sem violar a restrição.
+#
+#   max  x1
+#   s.a. x1 - x2 <= 1
+#        x1, x2 >= 0
+
+sense = "max"
+c = [1, 0]
+
+[[constraints]]
+coefs = [1, -1]
+sense = "<="
+rhs = 1

@@ -35,3 +35,8 @@ exemplo de `simplex.tableau`, com $x_2$ entrando e $s_2$ saindo:
 Os números usam `format_number`: até 4 algarismos significativos, e
 valores com módulo até `simplex.defaults.TOLERANCE` (resíduos de ponto
 flutuante, como `-2.22e-16`) aparecem como `0`.
+
+Para as tabelas das saídas dos comandos (`simplex.report` e
+`printing_company.report`), `format_br` escreve um número no padrão
+brasileiro (vírgula decimal e ponto nos milhares) e `format_duration`, uma
+duração em milissegundos ou segundos.

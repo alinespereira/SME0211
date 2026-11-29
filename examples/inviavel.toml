@@ -1,0 +1,19 @@
+# Problema inviável (a Fase 1 termina com custo positivo).
+#
+#   min  x1 + x2
+#   s.a. x1 + x2 <= 1
+#        x1 + x2 >= 2
+#        x1, x2 >= 0
+
+sense = "min"
+c = [1, 1]
+
+[[constraints]]
+coefs = [1, 1]
+sense = "<="
+rhs = 1
+
+[[constraints]]
+coefs = [1, 1]
+sense = ">="
+rhs = 2
